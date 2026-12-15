@@ -88,12 +88,20 @@ def new_window():
 
 # ===================== Open File Code ========================================
 def Open():
-        root.filename = filedialog.askopenfilename(
+        filename = filedialog.askopenfilename(
                 initialdir = '/',
                 title="Select file",
-                filetypes=(("jpeg files","*.jpg"),("all files","*.*")))
-        file = open(root.filename)
-        text.insert('end',file.read())
+                filetypes=(("text files","*.txt"),("all files","*.*")))
+        if not filename:
+                return
+        try:
+                with open(filename) as file:
+                        contents = file.read()
+        except (OSError, UnicodeError) as error:
+                messagebox.showerror("Open file", str(error))
+                return
+        root.filename = filename
+        text.insert('end', contents)
 #================================= End ==========================================
 
 
